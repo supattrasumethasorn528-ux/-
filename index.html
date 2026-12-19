@@ -1,0 +1,2538 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สนุกนับเลข & จินตคณิต สำหรับเด็ก 2–5 ขวบ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffbf2;
+      --bg-accent: #fef3c7;
+      --surface: #ffffff;
+      --surface-soft: #fff8eb;
+      --border: #f3e5c8;
+      --ink: #1e293b;
+      --muted: #64748b;
+
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --primary-soft: #ffedd5;
+
+      --sky: #0ea5e9;
+      --sky-soft: #e0f2fe;
+
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: #d1fae5;
+
+      --violet: #8b5cf6;
+      --violet-soft: #ede9fe;
+
+      --rose: #f43f5e;
+      --rose-soft: #ffe4e6;
+
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+
+      --wood: #b45309;
+      --wood-dark: #78350f;
+      --wood-frame: #d97706;
+      --bead-upper: #ef4444;
+      --bead-upper-hi: #fca5a5;
+      --bead-lower: #f59e0b;
+      --bead-lower-hi: #fde68a;
+
+      --radius-sm: 14px;
+      --radius: 22px;
+      --radius-lg: 28px;
+      --shadow: 0 8px 24px rgba(180, 115, 35, 0.08), 0 2px 6px rgba(180, 115, 35, 0.05);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.14);
+
+      --font: "Prompt", "Sukhumvit Set", "Thonburi", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(254, 243, 199, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(224, 242, 254, 0.75) 0%, transparent 36%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fb923c, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(18px, 3.2vw, 24px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-soft);
+      border: 2px solid #fde68a;
+      color: #b45309;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .star-pill .star-emoji {
+      font-size: 18px;
+      display: inline-block;
+    }
+
+    .star-pill.pop .star-emoji {
+      animation: popStar 0.45s ease;
+    }
+
+    @keyframes popStar {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.55) rotate(-12deg); }
+      100% { transform: scale(1); }
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #fef3c7;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn[aria-pressed="false"] {
+      opacity: 0.65;
+    }
+
+    /* Mode Tabs */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 10px;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      text-align: center;
+    }
+
+    .mode-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .mode-tab:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .mode-tab .tab-emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .mode-tab .tab-title {
+      font-size: clamp(14px, 2.5vw, 17px);
+      font-weight: 700;
+    }
+
+    .mode-tab .tab-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .mode-tab.active[data-mode="count"] {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      box-shadow: 0 4px 0 #7dd3fc;
+      color: #0369a1;
+    }
+
+    .mode-tab.active[data-mode="abacus"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 4px 0 #fdba74;
+      color: #c2410c;
+    }
+
+    .mode-tab.active[data-mode="mental"] {
+      background: var(--violet-soft);
+      border-color: var(--violet);
+      box-shadow: 0 4px 0 #c4b5fd;
+      color: #6d28d9;
+    }
+
+    /* Main Panel */
+    .stage-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Sub-controls bar */
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      border: 2px solid #7dd3fc;
+      color: #0369a1;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.12s ease;
+    }
+
+    .speak-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Prompt Banner */
+    .prompt-banner {
+      text-align: center;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .prompt-banner h2 {
+      margin: 0;
+      font-size: clamp(19px, 3.2vw, 25px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .prompt-banner p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: clamp(16px, 2.5vw, 19px);
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .feedback-box.neutral {
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    .feedback-box.success {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border: 2px solid #6ee7b7;
+      animation: bounceIn 0.35s ease;
+    }
+
+    .feedback-box.try-again {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 2px solid #fcd34d;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.94); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .lang-btn {
+      transition: all 0.15s ease !important;
+    }
+    .lang-btn:hover {
+      background: var(--bg-accent) !important;
+      transform: translateY(-2px);
+    }
+    .lang-btn:active {
+      transform: translateY(2px);
+    }
+    .lang-btn.active {
+      background: var(--primary) !important;
+      border-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 0 var(--primary-dark) !important;
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #fb923c;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--primary-dark);
+    }
+
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--emerald-dark);
+      transition: transform 0.1s ease;
+    }
+
+    .btn-emerald:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--emerald-dark);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    /* ==================== MODE 1: COUNTING ==================== */
+    .number-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .number-strip {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .num-chip {
+      height: 52px;
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .num-chip:hover {
+      border-color: var(--sky);
+    }
+
+    .num-chip.active {
+      background: var(--sky);
+      border-color: #0284c7;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 #0284c7;
+    }
+
+    .count-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .big-numeral-card {
+      min-width: 140px;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+      border: 3px solid #7dd3fc;
+      text-align: center;
+    }
+
+    .big-numeral {
+      font-size: clamp(54px, 10vw, 76px);
+      font-weight: 800;
+      line-height: 1;
+      color: #0369a1;
+    }
+
+    .thai-word {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0284c7;
+      margin-top: 4px;
+    }
+
+    .thai-digit {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .count-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto 16px;
+      padding: 18px;
+      background: #fffcf5;
+      border: 2.5px dashed #fed7aa;
+      border-radius: var(--radius);
+      justify-items: center;
+    }
+
+    .tap-item {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 2.5px solid #fde68a;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      box-shadow: 0 4px 0 #fde68a;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .tap-item:hover {
+      transform: scale(1.05);
+    }
+
+    .tap-item:active {
+      transform: scale(0.94);
+    }
+
+    .tap-item.counted {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      box-shadow: 0 4px 0 #6ee7b7;
+      transform: scale(1.04);
+    }
+
+    .tap-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.18s ease;
+    }
+
+    .tap-item.counted .tap-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .count-progress-text {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 14px;
+    }
+
+    /* Choice Buttons (shared by Counting Quiz & Mental Math) */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 12px;
+      max-width: 520px;
+      margin: 14px auto 0;
+    }
+
+    .choice-btn {
+      height: 74px;
+      border-radius: 20px;
+      font-size: 34px;
+      font-weight: 800;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--sky);
+      background: #f0f9ff;
+      transform: translateY(-2px);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .choice-btn.correct {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      box-shadow: 0 5px 0 var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .choice-btn.wrong {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      box-shadow: 0 5px 0 #d97706;
+      color: #92400e;
+      animation: gentleShake 0.35s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* ==================== MODE 2: SOROBAN ABACUS ==================== */
+    .abacus-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .abacus-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .soroban-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .soroban-frame {
+      position: relative;
+      width: 230px;
+      height: 360px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 14px solid var(--wood);
+      border-radius: 26px;
+      box-shadow:
+        inset 0 4px 12px rgba(120, 53, 15, 0.16),
+        0 10px 24px rgba(120, 53, 15, 0.18);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Vertical Rod */
+    .soroban-rod {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #a16207, #fde047 45%, #854d0e);
+      z-index: 1;
+    }
+
+    /* Horizontal Reckoning Beam */
+    .soroban-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 108px;
+      height: 18px;
+      background: linear-gradient(180deg, #92400e, #78350f);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .beam-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fef3c7;
+    }
+
+    .bead {
+      position: absolute;
+      left: 50%;
+      width: 126px;
+      height: 44px;
+      transform: translateX(-50%);
+      border-radius: 24px / 22px;
+      z-index: 4;
+      cursor: pointer;
+      transition: top 0.24s cubic-bezier(0.34, 1.45, 0.64, 1), filter 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .bead:hover {
+      filter: brightness(1.06);
+    }
+
+    .bead.upper {
+      background: radial-gradient(circle at 35% 30%, var(--bead-upper-hi), var(--bead-upper) 55%, #b91c1c 100%);
+      box-shadow: 0 5px 10px rgba(185, 28, 28, 0.35), inset 0 -4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .bead.lower {
+      background: radial-gradient(circle at 35% 30%, var(--bead-lower-hi), var(--bead-lower) 55%, #d97706 100%);
+      box-shadow: 0 5px 10px rgba(217, 119, 6, 0.32), inset 0 -4px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .abacus-info-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .abacus-value-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .abacus-value-big {
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+
+    .abacus-breakdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      min-height: 36px;
+      margin: 10px 0 16px;
+    }
+
+    .visual-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-block;
+      animation: popIn 0.2s ease;
+    }
+
+    .visual-dot.five {
+      background: var(--bead-upper);
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+    }
+
+    .visual-dot.one {
+      background: var(--bead-lower);
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .abacus-legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ==================== MODE 3: MENTAL MATH ==================== */
+    .mental-stage {
+      text-align: center;
+      padding: 18px 14px;
+      background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+      border: 2.5px solid #e9d5ff;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .equation-display {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: clamp(42px, 8vw, 64px);
+      font-weight: 800;
+      color: #4c1d95;
+      line-height: 1.1;
+      min-height: 92px;
+    }
+
+    .eq-op {
+      color: var(--primary);
+    }
+
+    .eq-q {
+      display: inline-grid;
+      place-items: center;
+      min-width: 68px;
+      height: 68px;
+      padding: 0 12px;
+      border-radius: 18px;
+      background: var(--amber-soft);
+      border: 3px dashed var(--amber);
+      color: #b45309;
+    }
+
+    .visual-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .v-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 210px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 2px solid #e9d5ff;
+      border-radius: 16px;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    .v-group-op {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .v-item.crossed {
+      opacity: 0.32;
+      filter: grayscale(0.7);
+      position: relative;
+    }
+
+    /* Mini Soroban SVG hint for mental math */
+    .mini-soroban-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini-soroban-card {
+      background: #ffffff;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-soroban-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Flash Anzan box */
+    .flash-box {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .flash-number {
+      font-size: clamp(64px, 14vw, 96px);
+      font-weight: 800;
+      color: #6d28d9;
+      line-height: 1;
+      animation: popIn 0.22s ease;
+    }
+
+    .flash-step-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .flash-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e2e8f0;
+    }
+
+    .flash-dot.done {
+      background: var(--violet);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧮</div>
+        <div>
+          <h1>สนุกนับเลข &amp; จินตคณิต</h1>
+          <p>สำหรับเด็กเล็ก วัย 2–5 ขวบ</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="star-pill" id="starPill" aria-live="polite" title="ดาวสะสม">
+          <span class="star-emoji" aria-hidden="true">⭐</span>
+          <span id="starCount">0</span> ดาว
+        </div>
+        <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span id="soundLabel">เปิดเสียง</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Language Selection Row -->
+    <div class="lang-row" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px;">
+      <button class="lang-btn active" data-lang="th" type="button" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 2.5px solid var(--border); background: var(--surface); color: var(--ink); display: flex; align-items: center; gap: 6px; transition: all 0.15s ease; cursor: pointer; box-shadow: 0 4px 0 var(--border);">
+        <span>🇹🇭</span> ภาษาไทย (TH)
+      </button>
+      <button class="lang-btn" data-lang="en" type="button" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 2.5px solid var(--border); background: var(--surface); color: var(--ink); display: flex; align-items: center; gap: 6px; transition: all 0.15s ease; cursor: pointer; box-shadow: 0 4px 0 var(--border);">
+        <span>🇺🇸</span> English (EN)
+      </button>
+      <button class="lang-btn" data-lang="zh" type="button" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 2.5px solid var(--border); background: var(--surface); color: var(--ink); display: flex; align-items: center; gap: 6px; transition: all 0.15s ease; cursor: pointer; box-shadow: 0 4px 0 var(--border);">
+        <span>🇨🇳</span> 中文 (ZH)
+      </button>
+    </div>
+
+    <!-- Main Mode Navigation -->
+    <nav class="mode-nav" aria-label="เลือกโหมดการเรียนรู้">
+      <button class="mode-tab active" data-mode="count" type="button">
+        <span class="tab-emoji" aria-hidden="true">🍎</span>
+        <span class="tab-title">สอนนับเลข</span>
+        <span class="tab-sub">นับ 1–10</span>
+      </button>
+      <button class="mode-tab" data-mode="abacus" type="button">
+        <span class="tab-emoji" aria-hidden="true">🧮</span>
+        <span class="tab-title">ลูกคิดจินตคณิต</span>
+        <span class="tab-sub">ฝึกปัด 0–9</span>
+      </button>
+      <button class="mode-tab" data-mode="mental" type="button">
+        <span class="tab-emoji" aria-hidden="true">⚡</span>
+        <span class="tab-title">คิดเลขเร็ว</span>
+        <span class="tab-sub">บวก-ลบ จินตคณิต</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Stage -->
+    <main class="stage-card">
+
+      <!-- ==================== PANEL 1: COUNTING ==================== -->
+      <section class="panel active" id="panel-count" aria-label="โหมดสอนนับเลข">
+        <div class="sub-bar">
+          <div class="pill-group" role="tablist" aria-label="โหมดย่อยนับเลข">
+            <button class="pill-btn active" data-count-mode="learn" type="button">👆 ฝึกนับทีละตัว</button>
+            <button class="pill-btn" data-count-mode="quiz" type="button">🎯 นับแล้วทายตัวเลข</button>
+          </div>
+          <button class="speak-btn" id="countSpeakBtn" type="button">🔊 ฟังเสียงอ่าน</button>
+        </div>
+
+        <!-- Learn Sub-mode -->
+        <div id="countLearnView">
+          <div style="margin-bottom: 12px; background: rgba(255,255,255,0.5); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+            <div style="font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">🎯 นับทีละ 1 (1–10):</div>
+            <div class="number-strip" id="numberStrip" aria-label="เลือกตัวเลข 1 ถึง 10" style="margin-bottom: 0;"></div>
+            
+            <div style="font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 10px; margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">🚀 นับทีละ 10 (20–100):</div>
+            <div class="number-strip" id="numberStripTens" aria-label="เลือกตัวเลข 20 ถึง 100" style="margin-bottom: 0;"></div>
+          </div>
+
+          <div class="count-hero">
+            <div class="big-numeral-card">
+              <div class="big-numeral" id="learnNumeral">1</div>
+              <div class="thai-word" id="learnThaiWord">หนึ่ง</div>
+              <div class="thai-digit" id="learnThaiDigit">เลขไทย: ๑</div>
+            </div>
+          </div>
+
+          <div class="count-progress-text" id="learnProgress">แตะที่ภาพทีละชิ้นเพื่อนับให้ครบ 1 นะ!</div>
+          <div class="count-items-grid" id="learnItemsGrid"></div>
+
+          <div class="actions-row">
+            <button class="btn-outline" id="learnResetBtn" type="button">🔄 นับใหม่อีกครั้ง</button>
+            <button class="btn-primary" id="learnNextBtn" type="button">เลขถัดไป ➜</button>
+          </div>
+        </div>
+
+        <!-- Quiz Sub-mode -->
+        <div id="countQuizView" class="hidden">
+          <div class="prompt-banner">
+            <h2 id="countQuizPrompt">มีทั้งหมดกี่ชิ้นเอ่ย?</h2>
+            <p>แตะที่ภาพเพื่อนับทีละชิ้น แล้วเลือกคำตอบด้านล่างได้เลย</p>
+          </div>
+
+          <div class="count-items-grid" id="quizItemsGrid"></div>
+          <div class="choices-grid" id="countChoices"></div>
+          <div class="feedback-box neutral" id="countFeedback" aria-live="polite">
+            ลองนับภาพด้านบน แล้วกดตัวเลขที่ถูกต้องนะ!
+          </div>
+
+          <div class="actions-row">
+            <button class="btn-primary hidden" id="countNextQuizBtn" type="button">ข้อต่อไป ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 2: SOROBAN ABACUS ==================== -->
+      <section class="panel" id="panel-abacus" aria-label="โหมดลูกคิดจินตคณิต">
+        <div class="sub-bar">
+          <div class="pill-group" role="tablist" aria-label="โหมดย่อยลูกคิด">
+            <button class="pill-btn active" data-abacus-mode="free" type="button">🖐️ ปัดเล่นอิสระ</button>
+            <button class="pill-btn" data-abacus-mode="target" type="button">🎯 ปัดให้ตรงโจทย์</button>
+          </div>
+          <button class="btn-outline" id="abacusResetBtn" type="button">🧹 เคลียร์ลูกคิด (0)</button>
+        </div>
+
+        <div class="prompt-banner" id="abacusPrompt">
+          <h2>มาเรียนรู้ลูกคิดจินตคณิตกันเถอะ!</h2>
+          <p>แตะเม็ดลูกคิดสีแดง (ค่า 5) หรือสีเหลือง (ค่าเม็ดละ 1) เพื่อปัดเข้าหาแกนกลาง</p>
+        </div>
+
+        <div class="abacus-layout">
+          <div class="soroban-wrapper">
+            <div class="soroban-frame" id="sorobanFrame" role="group" aria-label="ลูกคิดจินตคณิต 1 หลัก ค่า 0 ถึง 9">
+              <div class="soroban-rod"></div>
+              <div class="soroban-beam"><div class="beam-dot"></div></div>
+              <!-- 1 Upper Bead (value 5) -->
+              <button class="bead upper" id="beadUpper" type="button" aria-label="เม็ดบน ค่า 5">5</button>
+              <!-- 4 Lower Beads (value 1 each) -->
+              <button class="bead lower" data-lower="0" type="button" aria-label="เม็ดล่างที่ 1 ค่า 1">1</button>
+              <button class="bead lower" data-lower="1" type="button" aria-label="เม็ดล่างที่ 2 ค่า 1">1</button>
+              <button class="bead lower" data-lower="2" type="button" aria-label="เม็ดล่างที่ 3 ค่า 1">1</button>
+              <button class="bead lower" data-lower="3" type="button" aria-label="เม็ดล่างที่ 4 ค่า 1">1</button>
+            </div>
+
+            <div class="abacus-legend">
+              <span class="legend-chip"><span class="legend-swatch" style="background:var(--bead-upper)"></span>เม็ดบน = 5</span>
+              <span class="legend-chip"><span class="legend-swatch" style="background:var(--bead-lower)"></span>เม็ดล่าง = เม็ดละ 1</span>
+            </div>
+          </div>
+
+          <div class="abacus-info-card">
+            <div class="abacus-value-label" id="abacusValueLabel">ค่าลูกคิดตอนนี้</div>
+            <div class="abacus-value-big" id="abacusValueDisplay">0</div>
+            <div class="abacus-breakdown" id="abacusBreakdown">ศูนย์ (0)</div>
+
+            <div class="dot-row" id="abacusDots" aria-hidden="true"></div>
+
+            <div id="abacusTargetControls" class="hidden">
+              <button class="btn-emerald" id="abacusCheckBtn" type="button">✅ ตรวจคำตอบ</button>
+              <button class="btn-primary hidden" id="abacusNextTargetBtn" type="button">โจทย์ต่อไป ➜</button>
+            </div>
+
+            <div class="feedback-box neutral" id="abacusFeedback" aria-live="polite">
+              ลองแตะเม็ดลูกคิดเพื่อดูตัวเลขเปลี่ยนไปนะ!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 3: MENTAL MATH ==================== -->
+      <section class="panel" id="panel-mental" aria-label="โหมดคิดเลขเร็ว จินตคณิต">
+        <div class="sub-bar">
+          <div class="pill-group" role="tablist" aria-label="เลือกระดับอายุ">
+            <button class="pill-btn active" data-mental-level="age23" type="button">🐣 2–3 ขวบ (บวกไม่เกิน 5)</button>
+            <button class="pill-btn" data-mental-level="age34" type="button">🐥 3–4 ขวบ (บวกไม่เกิน 9)</button>
+            <button class="pill-btn" data-mental-level="age45" type="button">🚀 4–5 ขวบ (บวก-ลบ เร็ว)</button>
+            <button class="pill-btn" data-mental-level="flash" type="button">⚡ แฟลชจินตคณิต</button>
+          </div>
+          <button class="speak-btn" id="mentalSpeakBtn" type="button">🔊 อ่านโจทย์</button>
+        </div>
+
+        <div class="prompt-banner">
+          <h2 id="mentalTitle">มาบวกเลขง่ายๆ กันเถอะ!</h2>
+          <p id="mentalSubtitle">นับภาพช่วยคิด แล้วเลือกคำตอบที่ถูกต้อง</p>
+        </div>
+
+        <div class="mental-stage" id="mentalStage">
+          <!-- Standard Visual / Soroban Equation -->
+          <div id="mentalStandardView">
+            <div class="equation-display" id="equationDisplay"></div>
+            <div class="visual-groups" id="visualGroups"></div>
+            <div class="mini-soroban-row hidden" id="miniSorobanRow"></div>
+          </div>
+
+          <!-- Flash Anzan View -->
+          <div id="mentalFlashView" class="hidden">
+            <div class="flash-box">
+              <div class="flash-step-dots" id="flashDots"></div>
+              <div class="flash-number" id="flashDisplay">พร้อมไหม?</div>
+              <div id="flashHint" style="font-size:15px;color:var(--muted);font-weight:600;">
+                ดูตัวเลขที่กระพริบทีละตัว แล้วบวกในใจนะ!
+              </div>
+              <button class="btn-primary" id="startFlashBtn" type="button">▶ เริ่มแฟลชตัวเลข</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="choices-grid" id="mentalChoices"></div>
+
+        <div class="feedback-box neutral" id="mentalFeedback" aria-live="polite">
+          เลือกตัวเลขคำตอบด้านบนได้เลย!
+        </div>
+
+        <div class="actions-row">
+          <button class="btn-outline hidden" id="replayFlashBtn" type="button">🔁 ดูแฟลชอีกครั้ง</button>
+          <button class="btn-primary hidden" id="mentalNextBtn" type="button">ข้อต่อไป ➜</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // ==================== DATA & CONSTANTS ====================
+      const THAI_WORDS = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า', 'สิบ'];
+      const THAI_DIGITS = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙', '๑๐'];
+      const ALL_LEARN_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+      const LANGS = {
+        th: {
+          code: 'th-TH',
+          words: ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า', 'สิบ'],
+          digits: ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙', '๑๐'],
+          tens: {
+            20: 'ยี่สิบ', 30: 'สามสิบ', 40: 'สี่สิบ', 50: 'ห้าสิบ',
+            60: 'หกสิบ', 70: 'เจ็ดสิบ', 80: 'แปดสิบ', 90: 'เก้าสิบ', 100: 'หนึ่งร้อย'
+          },
+          objects: [
+            { emoji: '🍎', name: 'แอปเปิล' },
+            { emoji: '🍌', name: 'กล้วย' },
+            { emoji: '🍓', name: 'สตรอว์เบอร์รี' },
+            { emoji: '🐥', name: 'ลูกเจี๊ยบ' },
+            { emoji: '🐶', name: 'น้องหมา' },
+            { emoji: '🐱', name: 'น้องแมว' },
+            { emoji: '🚗', name: 'รถ' },
+            { emoji: '🎈', name: 'ลูกโป่ง' },
+            { emoji: '⭐', name: 'ดาว' },
+            { emoji: '🧁', name: 'คัพเค้ก' }
+          ],
+          star: 'ดาว',
+          soundOn: 'เปิดเสียง',
+          soundOff: 'ปิดเสียง',
+          tabCount: 'สอนนับเลข',
+          tabCountSub: 'นับ 1–10 / 20–100',
+          tabAbacus: 'ลูกคิดจินตคณิต',
+          tabAbacusSub: 'ฝึกปัด 0–9',
+          tabMental: 'คิดเลขเร็ว',
+          tabMentalSub: 'บวก-ลบ จินตคณิต',
+          subLearn: '👆 ฝึกนับทีละตัว',
+          subQuiz: '🎯 นับแล้วทายตัวเลข',
+          subSpeak: '🔊 ฟังเสียงอ่าน',
+          thaiDigitLabel: 'เลขไทย',
+          learnReset: '🔄 นับใหม่อีกครั้ง',
+          learnNext: 'เลขถัดไป ➜',
+          progressPrompt: 'แตะที่{name}ทีละชิ้น เพื่อนับให้ครบ {num} นะ!',
+          progressPromptTens: 'แตะกล่องผลไม้กล่องละ 10 ชิ้น ทีละกล่อง เพื่อนับให้ครบ {num} นะ!',
+          countedSuccess: 'เก่งมาก! นับครบ {num} ({word}) แล้ว 🎉',
+          countedSoFar: 'นับได้ {soFar} แล้ว อีก {left} ชิ้นนะ!',
+          quizPrompt: 'มี{name}ทั้งหมดกี่ชิ้นเอ่ย?',
+          quizInstruction: 'แตะที่ภาพเพื่อนับทีละชิ้น แล้วเลือกคำตอบด้านล่างได้เลย',
+          quizFeedbackStart: 'ลองนับภาพด้านบน แล้วกดตัวเลขที่ถูกต้องนะ!',
+          quizFeedbackSuccess: '🎉 ถูกต้อง! มี{name} {target} ({word}) ชิ้น เก่งมากเลย!',
+          quizFeedbackTryAgain: 'ลองแตะนับภาพทีละชิ้นใหม่อีกครั้งนะ!',
+          quizNext: 'ข้อต่อไป ➜',
+          btnCheck: '✅ ตรวจคำตอบ',
+          abacusFree: '🖐️ ปัดเล่นอิสระ',
+          abacusChallenge: '🎯 ปัดให้ตรงโจทย์',
+          abacusClear: '🧹 เคลียร์ลูกคิด (0)',
+          abacusIntro: 'มาเรียนรู้ลูกคิดจินตคณิตกันเถอะ!',
+          abacusTip: 'แตะเม็ดลูกคิดสีแดง (ค่า 5) หรือสีเหลือง (ค่าเม็ดละ 1) เพื่อปัดเข้าหาแกนกลาง',
+          abacusChallengePrompt: 'ลองปัดลูกคิดให้ได้เลข <span style="color:var(--primary-dark);font-size:1.3em;">{target}</span> ({word}) นะ!',
+          abacusTipFive: 'คำใบ้: ใช้เม็ดสีแดง (5) ปัดลงมาช่วยได้นะ!',
+          abacusTipOne: 'คำใบ้: ปัดเม็ดสีเหลือง (1) ขึ้นไปหาแกนกลาง',
+          abacusValLabel: 'ค่าลูกคิดตอนนี้',
+          abacusValChallengeLabel: 'ค่าลูกคิดที่ปัดได้ตอนนี้ (โจทย์: {target})',
+          abacusBeadUpper: 'เม็ดบน 5',
+          abacusBeadLower: 'เม็ดล่าง {num} เม็ด',
+          abacusFeedbackStart: 'ลองแตะเม็ดลูกคิดเพื่อดูตัวเลขเปลี่ยนไปนะ!',
+          abacusFeedbackTargetStart: 'ปัดลูกคิดเสร็จแล้ว กดปุ่ม "ตรวจคำตอบ" ได้เลย!',
+          abacusFeedbackSuccess: '🎉 เยี่ยมมาก! ปัดลูกคิดได้เลข {target} ({word}) ถูกต้องเป๊ะ!',
+          abacusFeedbackTooSmall: 'ตอนนี้ได้ {val} ยังน้อยไปนิดนึง ลองเพิ่มเม็ดลูกคิดอีกนะ!',
+          abacusFeedbackTooBig: 'ตอนนี้ได้ {val} เยอะไปนิดนึง ลองปัดออกหน่อยนะ!',
+          speakPromptAbacus: 'ลองปัดลูกคิดให้ได้เลข {word} นะ',
+          speakSuccessAbacus: 'เยี่ยมมากค่ะ ปัดได้เลข {word} ถูกต้อง',
+          speakTryAgainAbacus: 'ลองปรับลูกคิดอีกนิดนะ',
+          age23Title: '🐣 2–3 ขวบ (บวกไม่เกิน 5)',
+          age34Title: '🐥 3–4 ขวบ (บวกไม่เกิน 9)',
+          age45Title: '🚀 4–5 ขวบ (บวก-ลบ เร็ว)',
+          flashTitle: '⚡ แฟลชจินตคณิต',
+          mathTitleAge23: 'บวกเลขง่ายๆ ด้วยภาพ (ผลรวมไม่เกิน 5)',
+          mathSubAge23: 'ลองนับรวมภาพทั้งสองกลุ่มดูนะ',
+          mathTitleAge34: 'บวกเลขจินตคณิต (ผลรวมไม่เกิน 9)',
+          mathSubAge34: 'ดูภาพลูกคิดประกอบ แล้วรวมในใจได้เลย!',
+          mathTitleAge45: 'คิดเลขเร็ว บวก–ลบ จินตคณิต',
+          mathSubAge45: 'นึกภาพลูกคิดในใจ แล้วตอบให้ไวเลย!',
+          mathTitleFlash: 'แฟลชจินตคณิต (Flash Anzan)',
+          mathSubFlash: 'ดูตัวเลขที่กระพริบทีละตัว แล้วบวกในใจให้ทันนะ!',
+          mathChoiceFeedbackStart: 'เลือกตัวเลขคำตอบด้านล่างได้เลย!',
+          mathQuizCorrect: '🎉 เก่งมาก! คำตอบคือ {ans} ({word}) ถูกต้องเลย!',
+          mathQuizWrong: 'เกือบถูกแล้ว! ลองคิดใหม่อีกครั้งนะ',
+          flashStartBtn: '▶ เริ่มแฟลชตัวเลข',
+          flashReady: 'พร้อมไหม?',
+          flashHintStart: 'กดปุ่มด้านล่างเพื่อดูตัวเลข 3 ตัวที่กระพริบทีละตัว!',
+          flashRemember: 'จำแล้วบวกในใจนะ...',
+          flashReplay: '🔁 ดูแฟลชอีกครั้ง',
+          flashHowMany: 'รวมกันได้เท่าไรเอ่ย? เลือกคำตอบด้านล่างนะ!',
+          flashDone: 'ได้เท่าไรเอ่ย?',
+          speakQuizIntro: 'บวก {num}',
+          speakMathSpeak: '{num1} {op} {num2} เท่ากับเท่าไรเอ่ย',
+          opPlus: 'บวก',
+          opMinus: 'ลบ',
+          mathAbacusLabel: 'ลูกคิด', mathSetLabel: 'ตั้ง', mathAddLabel: 'เพิ่ม', mathSubLabel: 'ลด'
+        },
+        en: {
+          code: 'en-US',
+          words: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'],
+          digits: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+          tens: {
+            20: 'Twenty', 30: 'Thirty', 40: 'Forty', 50: 'Fifty',
+            60: 'Sixty', 70: 'Seventy', 80: 'Eighty', 90: 'Ninety', 100: 'One Hundred'
+          },
+          objects: [
+            { emoji: '🍎', name: 'Apple' },
+            { emoji: '🍌', name: 'Banana' },
+            { emoji: '🍓', name: 'Strawberry' },
+            { emoji: '🐥', name: 'Chick' },
+            { emoji: '🐶', name: 'Dog' },
+            { emoji: '🐱', name: 'Cat' },
+            { emoji: '🚗', name: 'Car' },
+            { emoji: '🎈', name: 'Balloon' },
+            { emoji: '⭐', name: 'Star' },
+            { emoji: '🧁', name: 'Cupcake' }
+          ],
+          star: 'Stars',
+          soundOn: 'Sound On',
+          soundOff: 'Sound Off',
+          tabCount: 'Learn Counting',
+          tabCountSub: 'Count 1–10 / 20–100',
+          tabAbacus: 'Soroban Abacus',
+          tabAbacusSub: 'Practice 0–9',
+          tabMental: 'Mental Math',
+          tabMentalSub: 'Abacus Fast Math',
+          subLearn: '👆 Practice One-by-One',
+          subQuiz: '🎯 Count & Guess',
+          subSpeak: '🔊 Listen Word',
+          thaiDigitLabel: 'Thai Digit',
+          learnReset: '🔄 Count Again',
+          learnNext: 'Next ➜',
+          progressPrompt: 'Tap each {name} to count up to {num}!',
+          progressPromptTens: 'Tap each box of 10 to count up to {num}!',
+          countedSuccess: 'Great job! Counted all {num} ({word}) 🎉',
+          countedSoFar: 'Counted {soFar}. {left} more to go!',
+          quizPrompt: 'How many {name} are there?',
+          quizInstruction: 'Tap each item to count, then choose the correct answer below',
+          quizFeedbackStart: 'Try counting the items above, then tap the correct number!',
+          quizFeedbackSuccess: '🎉 Correct! There are {target} ({word}) {name}. Great job!',
+          quizFeedbackTryAgain: 'Let\'s try counting them one-by-one again!',
+          quizNext: 'Next Question ➜',
+          btnCheck: '✅ Check Answer',
+          abacusFree: '🖐️ Free Play',
+          abacusChallenge: '🎯 Match Target',
+          abacusClear: '🧹 Clear Abacus (0)',
+          abacusIntro: 'Let\'s learn the Soroban Abacus!',
+          abacusTip: 'Tap the red bead (value 5) or yellow beads (value 1 each) to slide to the beam',
+          abacusChallengePrompt: 'Slide the beads to make <span style="color:var(--primary-dark);font-size:1.3em;">{target}</span> ({word})!',
+          abacusTipFive: 'Hint: Slide down the red bead (value 5) to help!',
+          abacusTipOne: 'Hint: Slide up the yellow beads (value 1 each) to the beam',
+          abacusValLabel: 'Current Value',
+          abacusValChallengeLabel: 'Current Slide Value (Goal: {target})',
+          abacusBeadUpper: 'Upper Bead 5',
+          abacusBeadLower: 'Lower Beads ({num})',
+          abacusFeedbackStart: 'Tap the beads and watch the number change!',
+          abacusFeedbackTargetStart: 'Slid the beads? Tap "Check Answer"!',
+          abacusFeedbackSuccess: '🎉 Excellent! You made the number {target} ({word}) correctly!',
+          abacusFeedbackTooSmall: 'Current is {val}, a bit too small. Add more beads!',
+          abacusFeedbackTooBig: 'Current is {val}, a bit too big. Remove some beads!',
+          speakPromptAbacus: 'Slide the beads to make {word}',
+          speakSuccessAbacus: 'Excellent! You made {word} correctly',
+          speakTryAgainAbacus: 'Let\'s adjust the beads a bit',
+          age23Title: '🐣 Age 2–3 (Addition to 5)',
+          age34Title: '🐥 Age 3–4 (Addition to 9)',
+          age45Title: '🚀 Age 4–5 (Fast Math)',
+          flashTitle: '⚡ Flash Anzan',
+          mathTitleAge23: 'Easy Addition with Images (Sum up to 5)',
+          mathSubAge23: 'Count and sum up both groups of items',
+          mathTitleAge34: 'Abacus Addition (Sum up to 9)',
+          mathSubAge34: 'Look at the abacus guides, then sum in your mind!',
+          mathTitleAge45: 'Fast Mental Addition & Subtraction',
+          mathSubAge45: 'Visualize the abacus in your mind, then answer quickly!',
+          mathTitleFlash: 'Flash Anzan (Mental Flash)',
+          mathSubFlash: 'Watch the flashing numbers, then sum them in your head!',
+          mathChoiceFeedbackStart: 'Choose your answer below!',
+          mathQuizCorrect: '🎉 Brilliant! The answer is {ans} ({word})!',
+          mathQuizWrong: 'So close! Let\'s try calculating again',
+          flashStartBtn: '▶ Start Flashing',
+          flashReady: 'Ready?',
+          flashHintStart: 'Press the button to watch 3 numbers flash sequentially!',
+          flashRemember: 'Remember and sum in your mind...',
+          flashReplay: '🔁 Watch Flash Again',
+          flashHowMany: 'What is the sum? Select your answer below!',
+          flashDone: 'What is the sum?',
+          speakQuizIntro: 'plus {num}',
+          speakMathSpeak: 'What is {num1} {op} {num2}?',
+          opPlus: 'plus',
+          opMinus: 'minus',
+          mathAbacusLabel: 'Abacus', mathSetLabel: 'Set', mathAddLabel: 'Add', mathSubLabel: 'Less'
+        },
+        zh: {
+          code: 'zh-CN',
+          words: ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'],
+          digits: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+          tens: {
+            20: '二十', 30: '三十', 40: '四十', 50: '五十',
+            60: '六十', 70: '七十', 80: '八十', 90: '九十', 100: '一百'
+          },
+          objects: [
+            { emoji: '🍎', name: '苹果' },
+            { emoji: '🍌', name: '香蕉' },
+            { emoji: '🍓', name: '草莓' },
+            { emoji: '🐥', name: '小鸡' },
+            { emoji: '🐶', name: '小狗' },
+            { emoji: '🐱', name: '小猫' },
+            { emoji: '🚗', name: '小车' },
+            { emoji: '🎈', name: '气球' },
+            { emoji: '⭐', name: '星星' },
+            { emoji: '🧁', name: '蛋糕' }
+          ],
+          star: '颗星',
+          soundOn: '开启声音',
+          soundOff: '关闭声音',
+          tabCount: '学习数数',
+          tabCountSub: '数数 1–10 / 20–100',
+          tabAbacus: '珠心算算盘',
+          tabAbacusSub: '拨珠练习 0–9',
+          tabMental: '速算挑战',
+          tabMentalSub: '加减珠心算',
+          subLearn: '👆 逐个数数',
+          subQuiz: '🎯 看图猜数',
+          subSpeak: '🔊 听发音',
+          thaiDigitLabel: '泰语数字',
+          learnReset: '🔄 重新数数',
+          learnNext: '下一个 ➜',
+          progressPrompt: '依次点击每个{name}，数到 {num} 吧！',
+          progressPromptTens: '依次点击每个水果箱（每箱10个），数到 {num} 吧！',
+          countedSuccess: '太棒了！数完了 {num} 个 ({word}) 🎉',
+          countedSoFar: '数了 {soFar} 个。还剩 {left} 个！',
+          quizPrompt: '一共有多少个{name}？',
+          quizInstruction: '点击图片进行数数，然后选择下方正确的数字',
+          quizFeedbackStart: '数数上面的物品，然后选择正确的数字！',
+          quizFeedbackSuccess: '🎉 答对了！一共有 {target} 个 ({word}) {name}。太棒了！',
+          quizFeedbackTryAgain: '让我们重新一个一个数数吧！',
+          quizNext: '下一题 ➜',
+          btnCheck: '✅ 检查答案',
+          abacusFree: '🖐️ 自由拨珠',
+          abacusChallenge: '🎯 拨珠挑战',
+          abacusClear: '🧹 清空算盘 (0)',
+          abacusIntro: '让我们来学习珠心算算盘吧！',
+          abacusTip: '点击红色的上珠（代表5）或黄色的下珠（每个代表1）向梁靠拢来表示数字',
+          abacusChallengePrompt: '请拨动算盘，使其表示数字 <span style="color:var(--primary-dark);font-size:1.3em;">{target}</span> ({word}) 吧！',
+          abacusTipFive: '提示：可以把红色的上珠（5）拨下来帮忙哦！',
+          abacusTipOne: '提示：把黄色的下珠（1）向上拨向梁靠拢',
+          abacusValLabel: '算盘当前数值',
+          abacusValChallengeLabel: '当前拨出数值（目标：{target}）',
+          abacusBeadUpper: '上珠 5',
+          abacusBeadLower: '下珠 ({num})',
+          abacusFeedbackStart: '点击算盘珠，看看数字是如何变化的！',
+          abacusFeedbackTargetStart: '拨好算盘了吗？点击“检查答案”吧！',
+          abacusFeedbackSuccess: '🎉 太棒了！您正确拨出了数字 {target} ({word})！',
+          abacusFeedbackTooSmall: '目前是 {val}，稍微小了一点。多拨几个珠子吧！',
+          abacusFeedbackTooBig: '目前是 {val}，稍微大了一点。拨走一些珠子吧！',
+          speakPromptAbacus: '请拨动算盘表示数字 {word}',
+          speakSuccessAbacus: '太棒了！您正确拨出了数字 {word}',
+          speakTryAgainAbacus: '让我们再微调一下算盘珠吧',
+          age23Title: '🐣 2–3 岁 (5以内加法)',
+          age34Title: '🐥 3–4 岁 (9以内加法)',
+          age45Title: '🚀 4–5 岁 (快速加减法)',
+          flashTitle: '⚡ 闪电心算',
+          mathTitleAge23: '看图趣味加法 (和在5以内)',
+          mathSubAge23: '数一数并把两组物品加在一起',
+          mathTitleAge34: '算盘加法 (和在9以内)',
+          mathSubAge34: '观察算盘提示，在心中口算吧！',
+          mathTitleAge45: '速算挑战 趣味加减法',
+          mathSubAge45: '在大脑中形象算盘拨珠，快速作答吧！',
+          mathTitleFlash: '闪电手口心算 (Flash Anzan)',
+          mathSubFlash: '看屏幕快速闪烁的数字，在脑中求和吧！',
+          mathChoiceFeedbackStart: '请在下方选择您的答案！',
+          mathQuizCorrect: '🎉 太聪明了！答案是 {ans} ({word})！',
+          mathQuizWrong: '很接近了！让我们再重新算一次吧',
+          flashStartBtn: '▶ 开始闪烁数字',
+          flashReady: '准备好了吗？',
+          flashHintStart: '点击按钮，观察3个数字依次快速闪烁！',
+          flashRemember: '记住并快速在脑中心算...',
+          flashReplay: '🔁 重新播放闪烁',
+          flashHowMany: '加起来一共是多少？在下方选择答案吧！',
+          flashDone: '一共是多少？',
+          speakQuizIntro: '加 {num}',
+          speakMathSpeak: '{num1} {op} {num2} 等于多少？',
+          opPlus: '加',
+          opMinus: '减',
+          mathAbacusLabel: '算盘', mathSetLabel: '设', mathAddLabel: '加', mathSubLabel: '减'
+        }
+      };
+
+      function getThaiWord(num) {
+        const dictionary = LANGS[currentLang];
+        if (num <= 10) return dictionary.words[num];
+        return dictionary.tens[num] || String(num);
+      }
+
+      function getThaiDigit(num) {
+        if (num <= 10) return THAI_DIGITS[num];
+        const digitsMap = {
+          20: '๒๐', 30: '๓๐', 40: '๔๐', 50: '๕๐',
+          60: '๖๐', 70: '๗๐', 80: '๘๐', 90: '๙๐', 100: '๑๐๐'
+        };
+        return digitsMap[num] || String(num);
+      }
+      const KID_OBJECTS = [
+        { emoji: '🍎', name: 'แอปเปิล' },
+        { emoji: '🍌', name: 'กล้วย' },
+        { emoji: '🍓', name: 'สตรอว์เบอร์รี' },
+        { emoji: '🐥', name: 'ลูกเจี๊ยบ' },
+        { emoji: '🐶', name: 'น้องหมา' },
+        { emoji: '🐱', name: 'น้องแมว' },
+        { emoji: '🚗', name: 'รถ' },
+        { emoji: '🎈', name: 'ลูกโป่ง' },
+        { emoji: '⭐', name: 'ดาว' },
+        { emoji: '🧁', name: 'คัพเค้ก' }
+      ];
+
+      // ==================== STATE ====================
+      let soundEnabled = true;
+      let stars = 0;
+      let currentMode = 'count';
+      let currentLang = 'th';
+
+      // Counting state
+      let countSubMode = 'learn';
+      let learnNumber = 1;
+      let learnCountedSet = new Set();
+      let quizTarget = 3;
+      let quizObject = KID_OBJECTS[0];
+      let quizAnswered = false;
+
+      // Abacus state (1 column: 0-9)
+      let abacusSubMode = 'free';
+      let upperActive = false; // 0 or 5
+      let lowerCount = 0;      // 0..4
+      let abacusTarget = 5;
+      let abacusTargetSolved = false;
+
+      // Mental Math state
+      let mentalLevel = 'age23';
+      let currentProblem = null;
+      let mentalAnswered = false;
+      let flashTimers = [];
+      let flashSequence = [];
+      let flashAnswer = 0;
+      let flashPlaying = false;
+
+      // ==================== AUDIO & SPEECH ====================
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration = 0.16, type = 'sine', delay = 0, vol = 0.16) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration + 0.02);
+        } catch {
+          // ignore audio error
+        }
+      }
+
+      function playClickNote(step = 0) {
+        const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.5];
+        playTone(scale[step % scale.length], 0.18, 'triangle', 0, 0.18);
+      }
+
+      function playSuccessSound() {
+        playTone(523.25, 0.14, 'triangle', 0, 0.18);
+        playTone(659.25, 0.14, 'triangle', 0.11, 0.18);
+        playTone(783.99, 0.16, 'triangle', 0.22, 0.18);
+        playTone(1046.5, 0.32, 'triangle', 0.33, 0.2);
+      }
+
+      function playTryAgainSound() {
+        playTone(349.23, 0.16, 'sine', 0, 0.13);
+        playTone(311.13, 0.2, 'sine', 0.14, 0.13);
+      }
+
+      function playBeadSound() {
+        playTone(440, 0.07, 'triangle', 0, 0.14);
+        playTone(660, 0.05, 'sine', 0.03, 0.08);
+      }
+
+      function speakThai(text) {
+        if (!soundEnabled) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = LANGS[currentLang].code;
+            utter.rate = 0.9;
+            utter.pitch = 1.1;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch {
+          // Speech synthesis not supported
+        }
+      }
+
+      // ==================== REWARDS ====================
+      const starCountEl = document.getElementById('starCount');
+      const starPillEl = document.getElementById('starPill');
+
+      function addStar() {
+        stars += 1;
+        starCountEl.textContent = String(stars);
+        starPillEl.classList.remove('pop');
+        void starPillEl.offsetWidth;
+        starPillEl.classList.add('pop');
+      }
+
+      // ==================== SOUND TOGGLE ====================
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'เปิดเสียง' : 'ปิดเสียง';
+        if (!soundEnabled && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        } else if (soundEnabled) {
+          playClickNote(2);
+        }
+      });
+
+      // ==================== MODE SWITCHING ====================
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const panels = {
+        count: document.getElementById('panel-count'),
+        abacus: document.getElementById('panel-abacus'),
+        mental: document.getElementById('panel-mental')
+      };
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const mode = tab.dataset.mode;
+          if (mode === currentMode) return;
+          clearFlashTimers();
+          currentMode = mode;
+          modeTabs.forEach((t) => t.classList.toggle('active', t.dataset.mode === mode));
+          Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === mode));
+          playClickNote(4);
+          if (mode === 'abacus') {
+            renderAbacus();
+          }
+        });
+      });
+
+      // ==================== MODE 1: COUNTING ====================
+      const numberStrip = document.getElementById('numberStrip');
+      const learnNumeral = document.getElementById('learnNumeral');
+      const learnThaiWord = document.getElementById('learnThaiWord');
+      const learnThaiDigit = document.getElementById('learnThaiDigit');
+      const learnProgress = document.getElementById('learnProgress');
+      const learnItemsGrid = document.getElementById('learnItemsGrid');
+      const learnResetBtn = document.getElementById('learnResetBtn');
+      const learnNextBtn = document.getElementById('learnNextBtn');
+
+      const countLearnView = document.getElementById('countLearnView');
+      const countQuizView = document.getElementById('countQuizView');
+      const countQuizPrompt = document.getElementById('countQuizPrompt');
+      const quizItemsGrid = document.getElementById('quizItemsGrid');
+      const countChoices = document.getElementById('countChoices');
+      const countFeedback = document.getElementById('countFeedback');
+      const countNextQuizBtn = document.getElementById('countNextQuizBtn');
+      const countSpeakBtn = document.getElementById('countSpeakBtn');
+
+      const numberStripTens = document.getElementById('numberStripTens');
+
+      function buildNumberStrip() {
+        numberStrip.innerHTML = '';
+        for (let n = 1; n <= 10; n++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'num-chip' + (n === learnNumber ? ' active' : '');
+          btn.textContent = String(n);
+          btn.addEventListener('click', () => {
+            learnNumber = n;
+            renderLearnNumber(true);
+          });
+          numberStrip.appendChild(btn);
+        }
+
+        numberStripTens.innerHTML = '';
+        const tens = [20, 30, 40, 50, 60, 70, 80, 90, 100];
+        tens.forEach((n) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'num-chip' + (n === learnNumber ? ' active' : '');
+          btn.textContent = String(n);
+          btn.addEventListener('click', () => {
+            learnNumber = n;
+            renderLearnNumber(true);
+          });
+          numberStripTens.appendChild(btn);
+        });
+      }
+
+      function renderLearnNumber(shouldSpeak = false) {
+        numberStrip.querySelectorAll('.num-chip').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx + 1 === learnNumber);
+        });
+        numberStripTens.querySelectorAll('.num-chip').forEach((btn) => {
+          const val = parseInt(btn.textContent);
+          btn.classList.toggle('active', val === learnNumber);
+        });
+
+        const isTens = learnNumber > 10;
+        const totalItems = isTens ? learnNumber / 10 : learnNumber;
+        const obj = KID_OBJECTS[((isTens ? learnNumber / 10 : learnNumber) - 1) % KID_OBJECTS.length];
+        learnCountedSet = new Set();
+
+        learnNumeral.textContent = String(learnNumber);
+        learnThaiWord.textContent = getThaiWord(learnNumber);
+        learnThaiDigit.textContent = `เลขไทย: ${getThaiDigit(learnNumber)}`;
+        
+        if (isTens) {
+          learnProgress.textContent = `แตะกล่องผลไม้กล่องละ 10 ชิ้น ทีละกล่อง เพื่อนับให้ครบ ${learnNumber} นะ!`;
+        } else {
+          learnProgress.textContent = `แตะที่${obj.name}ทีละชิ้น เพื่อนับให้ครบ ${learnNumber} นะ!`;
+        }
+
+        learnItemsGrid.innerHTML = '';
+        for (let i = 0; i < totalItems; i++) {
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          if (isTens) {
+            itemBtn.className = 'tap-item tens-item';
+            itemBtn.setAttribute('style', 'position: relative; width: 84px; height: 84px; padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; align-content: center; justify-items: center; border-radius: 20px; background: #ffffff; border: 2.5px solid #fde68a; box-shadow: 0 4px 0 #fde68a;');
+            itemBtn.setAttribute('aria-label', `กลุ่ม ${obj.name} 10 ชิ้น กลุ่มที่ ${i + 1}`);
+            // grid of 10 tiny emojis inside
+            let innerHTML = '<div class="tiny-grid" style="display:grid; grid-template-columns:repeat(5,1fr); gap:2px; pointer-events:none;">';
+            for (let k = 0; k < 10; k++) {
+              innerHTML += `<span style="font-size:12px; line-height:1;">${obj.emoji}</span>`;
+            }
+            innerHTML += '</div>';
+            innerHTML += `<span style="position:absolute; bottom:2px; right:4px; font-size:10px; font-weight:800; background:var(--primary-soft); color:var(--primary-dark); padding:1px 4px; border-radius:4px; pointer-events:none;">10</span>`;
+            innerHTML += `<span class="tap-badge" style="font-size:13px; width:32px; height:32px; top:-10px; right:-10px; border-radius:50%; display:grid; place-items:center;"></span>`;
+            itemBtn.innerHTML = innerHTML;
+          } else {
+            itemBtn.className = 'tap-item';
+            itemBtn.setAttribute('aria-label', `${obj.name} ชิ้นที่ ${i + 1}`);
+            itemBtn.innerHTML = `<span>${obj.emoji}</span><span class="tap-badge"></span>`;
+          }
+
+          itemBtn.addEventListener('click', () => {
+            if (learnCountedSet.has(i)) return;
+            learnCountedSet.add(i);
+            const countSoFar = learnCountedSet.size;
+            const valueSoFar = isTens ? countSoFar * 10 : countSoFar;
+            itemBtn.classList.add('counted');
+            itemBtn.querySelector('.tap-badge').textContent = String(valueSoFar);
+            playClickNote(countSoFar - 1);
+            speakThai(getThaiWord(valueSoFar));
+
+            if (valueSoFar === learnNumber) {
+              learnProgress.textContent = `เก่งมาก! นับครบ ${learnNumber} (${getThaiWord(learnNumber)}) แล้ว 🎉`;
+              setTimeout(() => playSuccessSound(), 180);
+            } else {
+              if (isTens) {
+                learnProgress.textContent = `นับได้ ${valueSoFar} แล้ว อีก ${learnNumber - valueSoFar} ชิ้นนะ!`;
+              } else {
+                learnProgress.textContent = `นับได้ ${countSoFar} แล้ว อีก ${learnNumber - countSoFar} ชิ้นนะ!`;
+              }
+            }
+          });
+          learnItemsGrid.appendChild(itemBtn);
+        }
+
+        if (shouldSpeak) {
+          playClickNote(isTens ? (learnNumber/10) - 1 : learnNumber - 1);
+          speakThai(getThaiWord(learnNumber));
+        }
+      }
+
+      learnResetBtn.addEventListener('click', () => renderLearnNumber(false));
+      learnNextBtn.addEventListener('click', () => {
+        const currIdx = ALL_LEARN_NUMBERS.indexOf(learnNumber);
+        const nextIdx = (currIdx + 1) % ALL_LEARN_NUMBERS.length;
+        learnNumber = ALL_LEARN_NUMBERS[nextIdx];
+        renderLearnNumber(true);
+      });
+
+      function startCountQuiz() {
+        quizAnswered = false;
+        countNextQuizBtn.classList.add('hidden');
+        countFeedback.className = 'feedback-box neutral';
+        
+        const dictionary = LANGS[currentLang];
+        countFeedback.textContent = dictionary.quizFeedbackStart;
+
+        quizTarget = Math.floor(Math.random() * 9) + 1; // 1..9
+        quizObject = KID_OBJECTS[Math.floor(Math.random() * KID_OBJECTS.length)];
+        
+        const itemIndex = KID_OBJECTS.indexOf(quizObject);
+        const localizedObj = dictionary.objects[itemIndex >= 0 ? itemIndex : 0];
+        countQuizPrompt.textContent = dictionary.quizPrompt.replace('{name}', localizedObj.name);
+
+        let tappedCount = 0;
+        const tappedSet = new Set();
+        quizItemsGrid.innerHTML = '';
+        for (let i = 0; i < quizTarget; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tap-item';
+          btn.setAttribute('aria-label', `${localizedObj.name} ${i + 1}`);
+          btn.innerHTML = `<span>${quizObject.emoji}</span><span class="tap-badge"></span>`;
+          btn.addEventListener('click', () => {
+            if (tappedSet.has(i)) return;
+            tappedSet.add(i);
+            tappedCount += 1;
+            btn.classList.add('counted');
+            btn.querySelector('.tap-badge').textContent = String(tappedCount);
+            playClickNote(tappedCount - 1);
+            speakThai(dictionary.words[tappedCount]);
+          });
+          quizItemsGrid.appendChild(btn);
+        }
+
+        const options = generateNumberChoices(quizTarget, 1, 9, 3);
+        countChoices.innerHTML = '';
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = String(opt);
+          btn.addEventListener('click', () => {
+            if (quizAnswered) return;
+            const countWord = dictionary.words[quizTarget];
+            if (opt === quizTarget) {
+              quizAnswered = true;
+              btn.classList.add('correct');
+              countFeedback.className = 'feedback-box success';
+              countFeedback.textContent = dictionary.quizFeedbackSuccess
+                .replace('{name}', localizedObj.name)
+                .replace('{target}', quizTarget)
+                .replace('{word}', countWord);
+              countNextQuizBtn.classList.remove('hidden');
+              addStar();
+              playSuccessSound();
+              speakThai(countWord);
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(() => btn.classList.remove('wrong'), 450);
+              countFeedback.className = 'feedback-box try-again';
+              countFeedback.textContent = dictionary.quizFeedbackTryAgain;
+              playTryAgainSound();
+              speakThai(dictionary.quizFeedbackTryAgain);
+            }
+          });
+          countChoices.appendChild(btn);
+        });
+      }
+
+      countNextQuizBtn.addEventListener('click', () => startCountQuiz());
+
+      document.querySelectorAll('[data-count-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          countSubMode = btn.dataset.countMode;
+          document.querySelectorAll('[data-count-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          countLearnView.classList.toggle('hidden', countSubMode !== 'learn');
+          countQuizView.classList.toggle('hidden', countSubMode !== 'quiz');
+          playClickNote(1);
+          if (countSubMode === 'quiz') {
+            startCountQuiz();
+          } else {
+            renderLearnNumber(false);
+          }
+        });
+      });
+
+      countSpeakBtn.addEventListener('click', () => {
+        if (countSubMode === 'learn') {
+          speakThai(getThaiWord(learnNumber));
+        } else {
+          speakThai(`มี${quizObject.name}ทั้งหมดกี่ชิ้นเอ่ย ลองนับดูนะ`);
+        }
+      });
+
+      // ==================== MODE 2: SOROBAN ABACUS ====================
+      const beadUpper = document.getElementById('beadUpper');
+      const lowerBeads = Array.from(document.querySelectorAll('.bead.lower'));
+      const abacusValueDisplay = document.getElementById('abacusValueDisplay');
+      const abacusBreakdown = document.getElementById('abacusBreakdown');
+      const abacusDots = document.getElementById('abacusDots');
+      const abacusPrompt = document.getElementById('abacusPrompt');
+      const abacusValueLabel = document.getElementById('abacusValueLabel');
+      const abacusTargetControls = document.getElementById('abacusTargetControls');
+      const abacusCheckBtn = document.getElementById('abacusCheckBtn');
+      const abacusNextTargetBtn = document.getElementById('abacusNextTargetBtn');
+      const abacusFeedback = document.getElementById('abacusFeedback');
+      const abacusResetBtn = document.getElementById('abacusResetBtn');
+
+      // Bead positions inside 332px inner height (frame 360px - 28px border):
+      // Upper region: 0..108px. Bead height 44px.
+      //   Inactive (up): top = 10px
+      //   Active (touching beam): top = 62px
+      // Beam: top = 108px, height = 18px (bottom = 126px)
+      // Lower region: 126..332px (height 206px). 4 beads x 44px = 176px, travel gap = 26px.
+      //   Active bead i (0..3): top = 128 + i * 44
+      //   Inactive bead i (0..3): top = 156 + i * 44
+
+      function getAbacusValue() {
+        return (upperActive ? 5 : 0) + lowerCount;
+      }
+
+      function renderAbacus() {
+        beadUpper.style.top = upperActive ? '62px' : '10px';
+        lowerBeads.forEach((bead, i) => {
+          const isActive = i < lowerCount;
+          bead.style.top = (isActive ? 128 + i * 44 : 156 + i * 44) + 'px';
+        });
+
+        const val = getAbacusValue();
+        const dictionary = LANGS[currentLang];
+        abacusValueDisplay.textContent = String(val);
+
+        if (val === 0) {
+          abacusBreakdown.textContent = dictionary.words[0] + ' (0)';
+        } else if (upperActive && lowerCount > 0) {
+          abacusBreakdown.textContent = `${dictionary.words[val]} = 5 + ${lowerCount}`;
+        } else if (upperActive) {
+          abacusBreakdown.textContent = `${dictionary.words[val]} (${dictionary.abacusBeadUpper})`;
+        } else {
+          abacusBreakdown.textContent = `${dictionary.words[val]} (${dictionary.abacusBeadLower.replace('{num}', lowerCount)})`;
+        }
+
+        abacusDots.innerHTML = '';
+        if (upperActive) {
+          for (let i = 0; i < 5; i++) {
+            const d = document.createElement('span');
+            d.className = 'visual-dot five';
+            abacusDots.appendChild(d);
+          }
+        }
+        for (let i = 0; i < lowerCount; i++) {
+          const d = document.createElement('span');
+          d.className = 'visual-dot one';
+          abacusDots.appendChild(d);
+        }
+      }
+
+      beadUpper.addEventListener('click', () => {
+        upperActive = !upperActive;
+        playBeadSound();
+        renderAbacus();
+        if (abacusSubMode === 'free') {
+          speakThai(getThaiWord(getAbacusValue()));
+        }
+      });
+
+      lowerBeads.forEach((bead, i) => {
+        bead.addEventListener('click', () => {
+          // Standard soroban interaction:
+          // If bead i is currently inactive (i >= lowerCount), push it and all above it up => lowerCount = i + 1
+          // If bead i is currently active (i < lowerCount), push it and all below it down => lowerCount = i
+          if (i >= lowerCount) {
+            lowerCount = i + 1;
+          } else {
+            lowerCount = i;
+          }
+          playBeadSound();
+          renderAbacus();
+          if (abacusSubMode === 'free') {
+            speakThai(getThaiWord(getAbacusValue()));
+          }
+        });
+      });
+
+      abacusResetBtn.addEventListener('click', () => {
+        upperActive = false;
+        lowerCount = 0;
+        playBeadSound();
+        renderAbacus();
+      });
+
+      function startAbacusTarget() {
+        upperActive = false;
+        lowerCount = 0;
+        abacusTargetSolved = false;
+        abacusTarget = Math.floor(Math.random() * 9) + 1; // 1..9
+
+        const dictionary = LANGS[currentLang];
+        const targetWord = dictionary.words[abacusTarget];
+        abacusPrompt.innerHTML = `
+          <h2>${dictionary.abacusChallengePrompt.replace('{target}', abacusTarget).replace('{word}', targetWord)}</h2>
+          <p>${abacusTarget >= 5 ? dictionary.abacusTipFive : dictionary.abacusTipOne}</p>
+        `;
+        abacusValueLabel.textContent = dictionary.abacusValChallengeLabel.replace('{target}', abacusTarget);
+        abacusCheckBtn.classList.remove('hidden');
+        abacusNextTargetBtn.classList.add('hidden');
+        abacusFeedback.className = 'feedback-box neutral';
+        abacusFeedback.textContent = dictionary.abacusFeedbackTargetStart;
+        renderAbacus();
+        speakThai(dictionary.speakPromptAbacus.replace('{word}', targetWord));
+      }
+
+      abacusCheckBtn.addEventListener('click', () => {
+        if (abacusTargetSolved) return;
+        const val = getAbacusValue();
+        const dictionary = LANGS[currentLang];
+        const targetWord = dictionary.words[abacusTarget];
+        if (val === abacusTarget) {
+          abacusTargetSolved = true;
+          abacusFeedback.className = 'feedback-box success';
+          abacusFeedback.textContent = dictionary.abacusFeedbackSuccess.replace('{target}', abacusTarget).replace('{word}', targetWord);
+          abacusCheckBtn.classList.add('hidden');
+          abacusNextTargetBtn.classList.remove('hidden');
+          addStar();
+          playSuccessSound();
+          speakThai(dictionary.speakSuccessAbacus.replace('{word}', targetWord));
+        } else {
+          abacusFeedback.className = 'feedback-box try-again';
+          abacusFeedback.textContent = val < abacusTarget
+            ? dictionary.abacusFeedbackTooSmall.replace('{val}', val)
+            : dictionary.abacusFeedbackTooBig.replace('{val}', val);
+          playTryAgainSound();
+          speakThai(dictionary.speakTryAgainAbacus);
+        }
+      });
+
+      abacusNextTargetBtn.addEventListener('click', () => startAbacusTarget());
+
+      document.querySelectorAll('[data-abacus-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          abacusSubMode = btn.dataset.abacusMode;
+          document.querySelectorAll('[data-abacus-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          playClickNote(3);
+          if (abacusSubMode === 'target') {
+            abacusTargetControls.classList.remove('hidden');
+            startAbacusTarget();
+          } else {
+            abacusTargetControls.classList.add('hidden');
+            abacusPrompt.innerHTML = `
+              <h2>มาเรียนรู้ลูกคิดจินตคณิตกันเถอะ!</h2>
+              <p>แตะเม็ดลูกคิดสีแดง (ค่า 5) หรือสีเหลือง (ค่าเม็ดละ 1) เพื่อปัดเข้าหาแกนกลาง</p>
+            `;
+            abacusValueLabel.textContent = 'ค่าลูกคิดตอนนี้';
+            abacusFeedback.className = 'feedback-box neutral';
+            abacusFeedback.textContent = 'ลองแตะเม็ดลูกคิดเพื่อดูตัวเลขเปลี่ยนไปนะ!';
+            renderAbacus();
+          }
+        });
+      });
+
+      // ==================== MODE 3: MENTAL MATH ====================
+      const mentalTitle = document.getElementById('mentalTitle');
+      const mentalSubtitle = document.getElementById('mentalSubtitle');
+      const mentalStandardView = document.getElementById('mentalStandardView');
+      const mentalFlashView = document.getElementById('mentalFlashView');
+      const equationDisplay = document.getElementById('equationDisplay');
+      const visualGroups = document.getElementById('visualGroups');
+      const miniSorobanRow = document.getElementById('miniSorobanRow');
+      const mentalChoices = document.getElementById('mentalChoices');
+      const mentalFeedback = document.getElementById('mentalFeedback');
+      const mentalNextBtn = document.getElementById('mentalNextBtn');
+      const mentalSpeakBtn = document.getElementById('mentalSpeakBtn');
+
+      const flashDots = document.getElementById('flashDots');
+      const flashDisplay = document.getElementById('flashDisplay');
+      const flashHint = document.getElementById('flashHint');
+      const startFlashBtn = document.getElementById('startFlashBtn');
+      const replayFlashBtn = document.getElementById('replayFlashBtn');
+
+      function createMiniSorobanSVG(num) {
+        const hasFive = num >= 5;
+        const ones = num % 5;
+        const upperY = hasFive ? 25 : 9;
+        let lowerRects = '';
+        for (let i = 0; i < 4; i++) {
+          const active = i < ones;
+          const y = active ? 51 + i * 16 : 63 + i * 16;
+          lowerRects += `<rect x="16" y="${y}" width="38" height="13" rx="6.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>`;
+        }
+        return `
+          <svg width="70" height="130" viewBox="0 0 70 130" aria-hidden="true">
+            <rect x="4" y="4" width="62" height="122" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="5"/>
+            <rect x="33" y="6" width="4" height="118" fill="#d97706"/>
+            <rect x="6" y="41" width="58" height="7" fill="#78350f"/>
+            <rect x="16" y="${upperY}" width="38" height="13" rx="6.5" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+            ${lowerRects}
+          </svg>
+        `;
+      }
+
+      function clearFlashTimers() {
+        flashTimers.forEach((id) => clearTimeout(id));
+        flashTimers = [];
+        flashPlaying = false;
+      }
+
+      function generateStandardProblem() {
+        mentalAnswered = false;
+        mentalNextBtn.classList.add('hidden');
+        replayFlashBtn.classList.add('hidden');
+        mentalStandardView.classList.remove('hidden');
+        mentalFlashView.classList.add('hidden');
+        
+        const dictionary = LANGS[currentLang];
+        mentalFeedback.className = 'feedback-box neutral';
+        mentalFeedback.textContent = dictionary.mathChoiceFeedbackStart;
+
+        let a, b, op, ans;
+        const obj = KID_OBJECTS[Math.floor(Math.random() * KID_OBJECTS.length)];
+
+        if (mentalLevel === 'age23') {
+          mentalTitle.textContent = dictionary.mathTitleAge23;
+          mentalSubtitle.textContent = dictionary.mathSubAge23;
+          op = '+';
+          a = Math.floor(Math.random() * 4) + 1; // 1..4
+          b = Math.floor(Math.random() * (5 - a)) + 1; // a+b <= 5
+          ans = a + b;
+        } else if (mentalLevel === 'age34') {
+          mentalTitle.textContent = dictionary.mathTitleAge34;
+          mentalSubtitle.textContent = dictionary.mathSubAge34;
+          op = '+';
+          a = Math.floor(Math.random() * 6) + 1; // 1..6
+          b = Math.floor(Math.random() * Math.min(5, 9 - a)) + 1; // a+b <= 9
+          ans = a + b;
+        } else {
+          // age45: Addition or subtraction within 0..9
+          mentalTitle.textContent = dictionary.mathTitleAge45;
+          mentalSubtitle.textContent = dictionary.mathSubAge45;
+          op = Math.random() < 0.55 ? '+' : '-';
+          if (op === '+') {
+            a = Math.floor(Math.random() * 7) + 1;
+            b = Math.floor(Math.random() * (9 - a)) + 1;
+            ans = a + b;
+          } else {
+            a = Math.floor(Math.random() * 7) + 3; // 3..9
+            b = Math.floor(Math.random() * (a - 1)) + 1; // 1..a-1
+            ans = a - b;
+          }
+        }
+
+        currentProblem = { a, b, op, ans, obj };
+
+        // Render equation
+        equationDisplay.innerHTML = `
+          <span>${a}</span>
+          <span class="eq-op">${op === '+' ? '+' : '−'}</span>
+          <span>${b}</span>
+          <span class="eq-op">=</span>
+          <span class="eq-q" id="eqAnswerSlot">?</span>
+        `;
+
+        // Render visual aids according to age level
+        if (mentalLevel === 'age23') {
+          visualGroups.classList.remove('hidden');
+          miniSorobanRow.classList.add('hidden');
+          visualGroups.innerHTML = `
+            <div class="v-group">${Array(a).fill(`<span>${obj.emoji}</span>`).join('')}</div>
+            <div class="v-group-op">+</div>
+            <div class="v-group">${Array(b).fill(`<span>${obj.emoji}</span>`).join('')}</div>
+          `;
+        } else if (mentalLevel === 'age34') {
+          visualGroups.classList.add('hidden');
+          miniSorobanRow.classList.remove('hidden');
+          miniSorobanRow.innerHTML = `
+            <div class="mini-soroban-card">
+              ${createMiniSorobanSVG(a)}
+              <span class="mini-soroban-label">${dictionary.mathAbacusLabel} ${a}</span>
+            </div>
+            <div class="v-group-op">+</div>
+            <div class="mini-soroban-card">
+              ${createMiniSorobanSVG(b)}
+              <span class="mini-soroban-label">${dictionary.mathAbacusLabel} ${b}</span>
+            </div>
+          `;
+        } else {
+          // age45: show visual subtraction or soroban hint
+          miniSorobanRow.classList.remove('hidden');
+          visualGroups.classList.add('hidden');
+          miniSorobanRow.innerHTML = `
+            <div class="mini-soroban-card">
+              ${createMiniSorobanSVG(a)}
+              <span class="mini-soroban-label">${dictionary.mathSetLabel} ${a}</span>
+            </div>
+            <div class="v-group-op">${op === '+' ? '+' : '−'}</div>
+            <div class="mini-soroban-card">
+              ${createMiniSorobanSVG(b)}
+              <span class="mini-soroban-label">${op === '+' ? dictionary.mathAddLabel : dictionary.mathSubLabel} ${b}</span>
+            </div>
+          `;
+        }
+
+        const maxChoice = mentalLevel === 'age23' ? 5 : 9;
+        renderMentalChoices(ans, 1, maxChoice);
+      }
+
+      function setupFlashRound() {
+        clearFlashTimers();
+        mentalAnswered = false;
+        mentalStandardView.classList.add('hidden');
+        mentalFlashView.classList.remove('hidden');
+        mentalNextBtn.classList.add('hidden');
+        replayFlashBtn.classList.add('hidden');
+        mentalChoices.innerHTML = '';
+
+        mentalTitle.textContent = 'แฟลชจินตคณิต (Flash Anzan)';
+        mentalSubtitle.textContent = 'ดูตัวเลขที่กระพริบทีละตัว แล้วบวกในใจให้ทันนะ!';
+
+        // Generate 3 numbers summing <= 9
+        const n1 = Math.floor(Math.random() * 4) + 1; // 1..4
+        const n2 = Math.floor(Math.random() * Math.min(3, 8 - n1)) + 1;
+        const n3 = Math.floor(Math.random() * Math.min(3, 9 - n1 - n2)) + 1;
+        flashSequence = [n1, n2, n3];
+        flashAnswer = n1 + n2 + n3;
+
+        flashDots.innerHTML = flashSequence.map(() => '<span class="flash-dot"></span>').join('');
+        flashDisplay.textContent = 'พร้อมไหม?';
+        flashHint.textContent = 'กดปุ่มด้านล่างเพื่อดูตัวเลข 3 ตัวที่กระพริบทีละตัว!';
+        startFlashBtn.classList.remove('hidden');
+
+        mentalFeedback.className = 'feedback-box neutral';
+        mentalFeedback.textContent = 'กด "เริ่มแฟลชตัวเลข" แล้วตั้งใจดูนะ!';
+      }
+
+      function runFlashSequence() {
+        if (flashPlaying) return;
+        clearFlashTimers();
+        flashPlaying = true;
+        startFlashBtn.classList.add('hidden');
+        replayFlashBtn.classList.add('hidden');
+        mentalChoices.innerHTML = '';
+        
+        const dictionary = LANGS[currentLang];
+        flashHint.textContent = dictionary.flashRemember;
+
+        const dots = flashDots.querySelectorAll('.flash-dot');
+        dots.forEach((d) => d.classList.remove('done'));
+
+        flashSequence.forEach((num, idx) => {
+          const showAt = idx * 1450;
+          const blankAt = showAt + 1050;
+
+          flashTimers.push(setTimeout(() => {
+            flashDisplay.textContent = idx === 0 ? String(num) : `+ ${num}`;
+            flashDisplay.style.animation = 'none';
+            void flashDisplay.offsetWidth;
+            flashDisplay.style.animation = 'popIn 0.22s ease';
+            dots[idx].classList.add('done');
+            playClickNote(idx * 2);
+            speakThai(idx === 0 ? dictionary.words[num] : `${dictionary.opPlus} ${dictionary.words[num]}`);
+          }, showAt));
+
+          flashTimers.push(setTimeout(() => {
+            flashDisplay.textContent = '···';
+          }, blankAt));
+        });
+
+        const endAt = flashSequence.length * 1450;
+        flashTimers.push(setTimeout(() => {
+          flashPlaying = false;
+          flashDisplay.textContent = dictionary.flashDone;
+          flashHint.textContent = dictionary.mathChoiceFeedbackStart;
+          replayFlashBtn.classList.remove('hidden');
+          mentalFeedback.className = 'feedback-box neutral';
+          mentalFeedback.textContent = dictionary.flashHowMany;
+          renderMentalChoices(flashAnswer, 2, 9);
+        }, endAt));
+      }
+
+      startFlashBtn.addEventListener('click', () => runFlashSequence());
+      replayFlashBtn.addEventListener('click', () => {
+        if (!mentalAnswered) runFlashSequence();
+      });
+
+      function renderMentalChoices(correctAns, minVal, maxVal) {
+        const options = generateNumberChoices(correctAns, minVal, maxVal, 3);
+        mentalChoices.innerHTML = '';
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = String(opt);
+          btn.addEventListener('click', () => {
+            if (mentalAnswered) return;
+            const dictionary = LANGS[currentLang];
+            if (opt === correctAns) {
+              mentalAnswered = true;
+              btn.classList.add('correct');
+              const slot = document.getElementById('eqAnswerSlot');
+              if (slot) {
+                slot.textContent = String(correctAns);
+                slot.style.background = 'var(--emerald-soft)';
+                slot.style.borderColor = 'var(--emerald)';
+                slot.style.color = '#065f46';
+              }
+              if (mentalLevel === 'flash') {
+                flashDisplay.textContent = `${flashSequence.join(' + ')} = ${flashAnswer}`;
+              }
+              mentalFeedback.className = 'feedback-box success';
+              mentalFeedback.textContent = dictionary.mathQuizCorrect.replace('{ans}', correctAns).replace('{word}', dictionary.words[correctAns]);
+              mentalNextBtn.classList.remove('hidden');
+              replayFlashBtn.classList.add('hidden');
+              addStar();
+              playSuccessSound();
+              speakThai(dictionary.words[correctAns]);
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(() => btn.classList.remove('wrong'), 450);
+              mentalFeedback.className = 'feedback-box try-again';
+              mentalFeedback.textContent = dictionary.mathQuizWrong;
+              playTryAgainSound();
+              speakThai(dictionary.mathQuizWrong);
+            }
+          });
+          mentalChoices.appendChild(btn);
+        });
+      }
+
+      mentalNextBtn.addEventListener('click', () => {
+        if (mentalLevel === 'flash') {
+          setupFlashRound();
+        } else {
+          generateStandardProblem();
+        }
+      });
+
+      mentalSpeakBtn.addEventListener('click', () => {
+        if (mentalLevel === 'flash') {
+          speakThai(currentLang === 'zh' ? '点击开始闪烁数字，并在脑中求和' : (currentLang === 'en' ? 'Press start and sum flashing numbers in your mind' : 'กดเริ่มแฟลชตัวเลข แล้วบวกเลขที่กระพริบในใจนะ'));
+        } else if (currentProblem) {
+          const dictionary = LANGS[currentLang];
+          const opWord = currentProblem.op === '+' ? dictionary.opPlus : dictionary.opMinus;
+          if (currentLang === 'en') {
+            speakThai(`What is ${dictionary.words[currentProblem.a]} ${opWord} ${dictionary.words[currentProblem.b]}?`);
+          } else if (currentLang === 'zh') {
+            speakThai(`${dictionary.words[currentProblem.a]} ${opWord} ${dictionary.words[currentProblem.b]} 等于多少？`);
+          } else {
+            speakThai(`${dictionary.words[currentProblem.a]} ${opWord} ${dictionary.words[currentProblem.b]} เท่ากับเท่าไรเอ่ย`);
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-mental-level]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          clearFlashTimers();
+          mentalLevel = btn.dataset.mentalLevel;
+          document.querySelectorAll('[data-mental-level]').forEach((b) => b.classList.toggle('active', b === btn));
+          playClickNote(5);
+          if (mentalLevel === 'flash') {
+            setupFlashRound();
+          } else {
+            generateStandardProblem();
+          }
+        });
+      });
+
+      // ==================== HELPERS ====================
+      function generateNumberChoices(correct, minVal, maxVal, count) {
+        const set = new Set([correct]);
+        let attempts = 0;
+        while (set.size < count && attempts < 40) {
+          attempts++;
+          const candidate = Math.floor(Math.random() * (maxVal - minVal + 1)) + minVal;
+          set.add(candidate);
+        }
+        return Array.from(set).sort((a, b) => a - b);
+      }
+
+      // ==================== LANGUAGE SELECTION ====================
+      function changeLanguage(lang) {
+        currentLang = lang;
+        
+        // Toggle active language button
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        const dictionary = LANGS[lang];
+
+        // Update top branding
+        const brandH1 = document.querySelector('.brand h1');
+        const brandP = document.querySelector('.brand p');
+        if (lang === 'th') {
+          brandH1.textContent = 'สนุกนับเลข & จินตคณิต';
+          brandP.textContent = 'สำหรับเด็กเล็ก วัย 2–5 ขวบ';
+        } else if (lang === 'en') {
+          brandH1.textContent = 'Kids Counting & Soroban';
+          brandP.textContent = 'For young children aged 2–5 years';
+        } else if (lang === 'zh') {
+          brandH1.textContent = '趣味数数与珠心算';
+          brandP.textContent = '适用于 2–5 岁幼儿';
+        }
+
+        // Update sound label
+        soundLabel.textContent = soundEnabled ? dictionary.soundOn : dictionary.soundOff;
+
+        // Update star count label
+        starCountEl.parentNode.innerHTML = `<span class="star-emoji" aria-hidden="true">⭐</span><span id="starCount">${stars}</span> ${dictionary.star}`;
+
+        // Update mode nav tabs
+        const modeTabs = document.querySelectorAll('.mode-tab');
+        modeTabs[0].querySelector('.tab-title').textContent = dictionary.tabCount;
+        modeTabs[0].querySelector('.tab-sub').textContent = dictionary.tabCountSub;
+        modeTabs[1].querySelector('.tab-title').textContent = dictionary.tabAbacus;
+        modeTabs[1].querySelector('.tab-sub').textContent = dictionary.tabAbacusSub;
+        modeTabs[2].querySelector('.tab-title').textContent = dictionary.tabMental;
+        modeTabs[2].querySelector('.tab-sub').textContent = dictionary.tabMentalSub;
+
+        // Sub control bars
+        document.querySelector('[data-count-mode="learn"]').textContent = dictionary.subLearn;
+        document.querySelector('[data-count-mode="quiz"]').textContent = dictionary.subQuiz;
+        countSpeakBtn.textContent = dictionary.subSpeak;
+
+        document.querySelector('[data-abacus-mode="free"]').textContent = dictionary.abacusFree;
+        document.querySelector('[data-abacus-mode="target"]').textContent = dictionary.abacusChallenge;
+        abacusResetBtn.textContent = dictionary.abacusClear;
+
+        document.querySelector('[data-mental-level="age23"]').textContent = dictionary.age23Title;
+        document.querySelector('[data-mental-level="age34"]').textContent = dictionary.age34Title;
+        document.querySelector('[data-mental-level="age45"]').textContent = dictionary.age45Title;
+        document.querySelector('[data-mental-level="flash"]').textContent = dictionary.flashTitle;
+        mentalSpeakBtn.textContent = dictionary.subSpeak;
+
+        learnResetBtn.textContent = dictionary.learnReset;
+        learnNextBtn.textContent = dictionary.learnNext;
+        abacusCheckBtn.textContent = dictionary.btnCheck;
+
+        // Re-render current active views to apply language change to dynamic text
+        buildNumberStrip();
+        renderLearnNumber(false);
+        if (countSubMode === 'quiz') {
+          startCountQuiz();
+        }
+        if (abacusSubMode === 'target') {
+          startAbacusTarget();
+        } else {
+          renderAbacus();
+        }
+        if (mentalLevel === 'flash') {
+          setupFlashRound();
+        } else {
+          generateStandardProblem();
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedLang = btn.dataset.lang;
+          changeLanguage(selectedLang);
+          playClickNote(2);
+          speakThai(LANGS[selectedLang].words[1]); // say 'One' or '一' or 'หนึ่ง' as confirmation
+        });
+      });
+
+      // ==================== INIT ====================
+      changeLanguage('th');
+    })();
+  </script>
+</body>
+</html>
